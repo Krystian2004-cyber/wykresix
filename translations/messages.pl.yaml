@@ -1,0 +1,15 @@
+app:
+  name: "Wykresix"
+button:
+  save: "Zapisz"
+  cancel: "Anuluj"
+  add: "Dodaj"
+  edit: "Edytuj"
+  delete: "Usuń"
+  login: "Zaloguj"
+  register: "Zarejestruj"
+  logout: "Wyloguj"
+auth:
+  login_error: "Złe hasło lub mail"
+chart:
+  no_data: "Brak danych w wybranym zakresie"
