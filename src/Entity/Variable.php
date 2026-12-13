@@ -22,7 +22,7 @@ class Variable
     private ?string $unit = null;
 
     #[ORM\ManyToOne(inversedBy: 'variables')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?User $owner = null;
 
     /**
