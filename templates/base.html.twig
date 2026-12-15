@@ -3,23 +3,44 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
+        <title>{% block title %}{{ 'app.name'|trans }}{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>📈</text></svg>">
+        {% block stylesheets %}{% endblock %}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <header class="site-header" data-controller="nav">
+            <div class="container side-header_inner">
+                <a href="{{ path('app_home') }}" class="brand">{{ 'app.name' |trans}}</a>
+
+                <button type="button" class="nav-toggle"
+                        aria-controls="main-nav" aria-expanded="false"
+                        data-nav-target="button" data-action="nav#toggle">
+                    <span class="visually-hidden">{{ 'nav.menu'|trans }}</span>
+                    <span class="nav-toggle__bar"></span>
+                    <span class="nav-toggle__bar"></span>
+                    <span class="nav-toggle__bar"></span>
+                </button>
+
+                <nav id="main-nav" class="main-nav" data-nav-target="menu">
+                    <ul>
+                        <li><a href="{{ path('app_home') }}">{{ 'nav.dashboard'|trans }}</a></li>
+                        <li><a href="#">{{ 'nav.variables'|trans }}</a></li>
+                        <li><a href="#">{{ 'nav.charts'|trans }}</a></li>
+                        <li><a href="#">{{ 'button.login'|trans }}</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+    <main class="container site-main">
+        {%  block body %}{%  endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">&copy; {{ 'now'|date('Y') }} {{ 'app.name'|trans }}</div>
+    </footer>
     </body>
 </html>

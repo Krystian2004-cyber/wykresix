@@ -13,3 +13,8 @@ auth:
   login_error: "Złe hasło lub mail"
 chart:
   no_data: "Brak danych w wybranym zakresie"
+nav:
+    menu: "Menu"
+    dashboard: "Pulpit"
+    variables: "Zmienne"
+    charts: "Wykresy"
