@@ -18,3 +18,11 @@ nav:
     dashboard: "Pulpit"
     variables: "Zmienne"
     charts: "Wykresy"
+    home: "Strona główna"
+    main: "Nawigacja główna"
+    skip: "Przejdź do treści"
+footer:
+    nav: "Informacje"
+    privacy: "Polityka prywatności"
+    cookies: "Ustawienia cookies"
+    rights: "Wszelkie prawa zastrzeżone."
